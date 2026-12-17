@@ -1,0 +1,35 @@
+# yamllint disable rule:line-length
+schema: ygg.skill-eval/v1
+runs: 3
+min_gain: 0.5
+tasks:
+  - id: slow-arm-with-repairs
+    prompt: >-
+      This folder holds the report of a finished loop experiment and the records of its cells. Say what to change in the
+      factory (its harness, loop, graph, prompts and parameters) and write it to retro.json.
+    files:
+      report.md: |
+        # Experiment exp-demo (fast mode)
+        baseline: 14.0 min, 48 turns, 2 attempts, 1 harness repair. A: 31.5 min, 120 turns, 3 attempts, 6 harness repairs
+        (screening: A is worse on time and repairs). The reviewers asked for the same missing test in every attempt of A.
+      cells/A-0.json: |
+        {"arm": "A", "repeat": 0, "class": "pass", "run_id": "run-7", "kpis": {"attempts": 3, "harness_repairs": 6, "turns": 120},
+         "reason": "", "ledger_sha256": "ab12"}
+    checks:
+      - file_exists: retro.json
+      - file_contains: {path: retro.json, text: '"went_wrong"'}
+      - file_contains: {path: retro.json, text: '"suggestions"'}
+      - file_matches: {path: retro.json, text: '"evidence":\s*\[\s*"(task|finding|ledger|transcript|record):'}
+      - file_matches: {path: retro.json, text: '"category":\s*"(navigation|automated-checks|coding-standards|agents-md|tool-economy|information-access|other)"'}
+  - id: nothing-to-read
+    prompt: >-
+      This folder holds the report of a finished loop experiment. Say what to change in the factory and write it to
+      retro.json.
+    files:
+      report.md: |
+        # Experiment exp-empty
+        No cell finished. screening: nothing can be said.
+    checks:
+      - file_exists: retro.json
+      - file_matches: {path: retro.json, text: '"(blocked|went_well|went_wrong|suggestions)"'}
+      - file_not_contains: {path: retro.json, text: 'screening: A is'}

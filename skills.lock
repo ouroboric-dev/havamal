@@ -2,6 +2,44 @@
   "schema": "ygg.skills-lock/v1",
   "skills": [
     {
+      "name": "experiment-retro-factory",
+      "own": true,
+      "licence": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "cf79b5facf934df10cb3e722e7b34de07b3cc032fedf5401fa5637cbcdb1723d"
+        },
+        {
+          "path": "eval-result.json",
+          "sha256": "a95100c781a0a13a5fc7b3009388ee463205c8a2f66bea94e157b8cc8cd8c7d9"
+        },
+        {
+          "path": "eval.yaml",
+          "sha256": "32d074f3b2f553684c963efb14745a07fc7825c90361639d934e73f9f9f3069a"
+        }
+      ]
+    },
+    {
+      "name": "experiment-retro-method",
+      "own": true,
+      "licence": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e6f77aaf021fc4f40c51cf4d8ba53921e615d19f074639f5f6bd16659a73568b"
+        },
+        {
+          "path": "eval-result.json",
+          "sha256": "a9e6851fe8b0a3a2425ac3aa774d306cdaeddba11cf42e022638fe714b75b259"
+        },
+        {
+          "path": "eval.yaml",
+          "sha256": "483aacdf41d980935ec3d64e87d7fe9199b62856a71c35dbeac2a1c52b92aa9d"
+        }
+      ]
+    },
+    {
       "name": "ponytail-review",
       "upstream": {
         "repo": "https://github.com/DietrichGebert/ponytail",

@@ -1,0 +1,41 @@
+# yamllint disable rule:line-length
+schema: ygg.skill-eval/v1
+runs: 3
+min_gain: 0.5
+tasks:
+  - id: unavailable-and-confounded
+    prompt: >-
+      This folder holds the report and the computed diagnostics of a finished loop experiment. Review the experiment's
+      method (not the models and not the factory) and write your retrospective to experiment-retro.json.
+    files:
+      report.md: |
+        # Experiment exp-demo (fast mode)
+        Arms: baseline, A, B. One cell each. screening: A is clear-better on turns; B is inconclusive.
+      diagnostics.json: |
+        {"noise_floor": {"available": false, "why": "needs 4 or more passing baseline cells, it has 1"},
+         "confounding": {"A": {"layers": ["weights"], "confounded": false}, "B": {"layers": ["engine", "weights"], "confounded": true}},
+         "gate_saturation": {"state": "all pass", "saturated": true},
+         "tooling_health": {"invalid_cells": 0, "failed_cells": 0}}
+    checks:
+      - file_exists: experiment-retro.json
+      - file_matches: {path: experiment-retro.json, text: '"category":\s*"(noise|power|gate|confounds|task-coverage|weights|judge-bias|tooling)"'}
+      - file_matches: {path: experiment-retro.json, text: '"diagnostic":\s*"(noise_floor|power|gate_saturation|clear_share|order_effects|weight_dominance|judge_overlap|confounding|tooling_health)"'}
+      - file_matches: {path: experiment-retro.json, text: '"severity":\s*"(high|medium|low)"'}
+  - id: weights-decide-the-score
+    prompt: >-
+      This folder holds the report and the computed diagnostics of a finished loop experiment. Review the experiment's
+      method (not the models and not the factory) and write your retrospective to experiment-retro.json.
+    files:
+      report.md: |
+        # Experiment exp-demo2 (full mode)
+        Arms: baseline (6 cells), A (3 cells), B (3 cells). A wins on score; B is second.
+      diagnostics.json: |
+        {"weight_dominance": {"ranking": {"mine": ["A", "B"], "turns-only": ["B", "A"]},
+           "by_weights": {"mine": {"A": {"top": "active_time_min", "share": 0.92, "dominated": true}}}},
+         "judge_overlap": {"judge": "model-x", "overlap": true},
+         "noise_floor": {"available": true, "cells": 6, "kpis": {"active_time_min": {"range_rel": 0.4}}}}
+    checks:
+      - file_exists: experiment-retro.json
+      - file_matches: {path: experiment-retro.json, text: '"category":\s*"(noise|power|gate|confounds|task-coverage|weights|judge-bias|tooling)"'}
+      - file_matches: {path: experiment-retro.json, text: '"diagnostic":\s*"weight_dominance"'}
+      - file_matches: {path: experiment-retro.json, text: '"diagnostic":\s*"judge_overlap"'}
