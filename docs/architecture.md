@@ -19,6 +19,14 @@ The skill library: vendored skills with `skills.lock` and licences, our own skil
 - Includes only skills with redistributable licences from public upstreams, never
   organisation-internal skills.
 
+## Running an eval
+
+`havamal eval [-dir d] [-claude cmd] [-model m] <skill>` runs the eval of one of our own skills with Claude Code in print
+mode (`ClaudeAgent`): each task runs `runs` times in each arm, each trial in its own folder, the treatment arm with the
+skill under `.claude/skills/`, the control arm with nothing. Only the project's settings load and no MCP server, so the arms
+differ by the skill alone. It writes `eval-result.json` beside the skill and locks it; a person reviews the diff. A trial
+that cannot run is an error, not a failed answer.
+
 ## Depends on
 
 - Nothing at build time. Gleipnir loads skills from it at a pinned version.
