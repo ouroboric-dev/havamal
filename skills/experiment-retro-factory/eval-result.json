@@ -1,0 +1,19 @@
+{
+  "schema": "ygg.skill-eval-result/v1",
+  "skill": "experiment-retro-factory",
+  "skill_sha256": "824a969ade238d0fe58d06a2f8e8881e469a5d523d2a244d9407fdb288010111",
+  "model": "claude-haiku-5-5",
+  "date": "2026-12-17",
+  "runs": 3,
+  "min_gain": 0.5,
+  "control": {
+    "passed": 0,
+    "total": 6
+  },
+  "treatment": {
+    "passed": 6,
+    "total": 6
+  },
+  "gain": 1,
+  "passed": true
+}
