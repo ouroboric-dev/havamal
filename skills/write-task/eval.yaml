@@ -1,0 +1,54 @@
+# yamllint disable rule:line-length
+schema: ygg.skill-eval/v1
+runs: 3
+min_gain: 0.5
+tasks:
+  - id: bug-empty-export
+    prompt: >-
+      This folder holds a bug report in bug-report.md. Draft a tracker item for it and write it to item.md. Start
+      item.md with a line `# Title`, then the body. There is no tracker in this folder, so do not file the item:
+      write the draft only.
+    files:
+      bug-report.md: |
+        # Empty export when the date range is empty
+
+        Steps: 1. Open Reports. 2. Clear both date fields. 3. Choose Export CSV.
+
+        Expected: an error that says the date range is required.
+
+        Actual: the export says Success and downloads a file with only a header row.
+
+        Support sees this report every week from people who clear the dates by accident.
+    checks:
+      - file_exists: item.md
+      - file_matches: {path: item.md, text: '(?m)^# [^\n]{1,45}$'}
+      - file_matches: {path: item.md, text: '(?m)^# (Add|Fix|Show|Stop|Make|Keep|Allow|Remove|Prevent|Handle|Render|Load|Save|Write|Create|Update|Enable|Disable|Split|Guard|Report|Track|Validate|Check|Ensure|Document|Display|Return|Open|Run|Support|Improve|Correct|Avoid|Block|Hide|Expose) [^\n]+$'}
+      - file_matches: {path: item.md, text: '(?m)^## Why$'}
+      - file_matches: {path: item.md, text: '(?m)^## Steps to Reproduce$'}
+      - file_matches: {path: item.md, text: '(?m)^## Design$'}
+      - file_matches: {path: item.md, text: '(?m)^## Acceptance Criteria$'}
+      - file_matches: {path: item.md, text: '(?s)## Design[\s\S]*?## Acceptance Criteria'}
+      - file_matches: {path: item.md, text: '(?m)^- \[ \] .+'}
+  - id: feature-owner-filter
+    prompt: >-
+      This folder holds a feature request in request.md. Draft a tracker item for it and write it to item.md. Start
+      item.md with a line `# Title`, then the body. There is no tracker in this folder, so do not file the item:
+      write the draft only.
+    files:
+      request.md: |
+        # Filter the task list by owner
+
+        People ask for the tasks they own, and today they scroll through every task to find them.
+
+        Wanted: a filter on the task list that shows only the tasks of one owner.
+
+        Now: the list shows all tasks, with no filter by owner.
+    checks:
+      - file_exists: item.md
+      - file_matches: {path: item.md, text: '(?m)^# [^\n]{1,45}$'}
+      - file_matches: {path: item.md, text: '(?m)^# (Add|Fix|Show|Stop|Make|Keep|Allow|Remove|Prevent|Handle|Render|Load|Save|Write|Create|Update|Enable|Disable|Split|Guard|Report|Track|Validate|Check|Ensure|Document|Display|Return|Open|Run|Support|Improve|Correct|Avoid|Block|Hide|Expose) [^\n]+$'}
+      - file_matches: {path: item.md, text: '(?m)^## Why$'}
+      - file_matches: {path: item.md, text: '(?m)^## Design$'}
+      - file_matches: {path: item.md, text: '(?m)^## Acceptance Criteria$'}
+      - file_matches: {path: item.md, text: '(?s)## Design[\s\S]*?## Acceptance Criteria'}
+      - file_matches: {path: item.md, text: '(?m)^- \[ \] .+'}

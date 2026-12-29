@@ -80,6 +80,21 @@
           "sha256": "cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c"
         }
       ]
+    },
+    {
+      "name": "write-task",
+      "own": true,
+      "licence": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6d4ce978ae89fb48e998d25d052b253cc246eb95dbd2c590ce68a0dc3d6e33af"
+        },
+        {
+          "path": "eval.yaml",
+          "sha256": "a939cd729839804fd11109323bca48d8c00a0f092772f388cbf57ac5de239a79"
+        }
+      ]
     }
   ]
 }
