@@ -12,6 +12,8 @@ This file only adds rules for this repo.
 - One test (OU-WI-10): `go test -run '^TestName$' ./pkg/` (add `/Sub$` after the test name for one subtest); the full run stays the CI verdict.
 - Interfaces live in `gungnir`, never here (spec §1).
 - Architecture: `docs/architecture.md`.
+- Tasks: work starts with a tracker item. The lifecycle is in the umbrella's `docs/2-engineering/task-tracker.md`;
+  file and claim items with the `write-task` skill, through `scripts/beads.sh`.
 
 ## Standards
 
