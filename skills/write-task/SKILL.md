@@ -82,7 +82,11 @@ The full template still applies.
 
 ## 4. Title rule
 
-- Start the title with a verb that says what the work does, such as Add, Fix, Show, Stop or Remove.
+- Start the title with a verb that says what changes in the product or the repository.
+- For a bug, use Fix, Stop, Prevent, Keep or Show.
+- For something new, use Add, Allow, Show or Support.
+- For other work, use Update, Remove, Split, Write, Document or Run.
+- Use another verb only when none of these is true of the work.
 - Do not copy the heading of a report or a request.
 - Name the thing after the verb.
 - Keep the title at most 45 characters.
