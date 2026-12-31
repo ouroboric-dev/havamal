@@ -1,7 +1,7 @@
 {
   "schema": "ygg.skill-eval-result/v1",
   "skill": "write-task",
-  "skill_sha256": "892ee2d6e7bbd1d1911f3aecf90e8e49e526d9492e451082074a1d0b300ecd73",
+  "skill_sha256": "f71b4eebcb8b9bb0f5970cd096916fb9a6e9875b28107d8427032f114c1c79c0",
   "model": "claude-haiku-5-5",
   "date": "2026-12-31",
   "runs": 3,
@@ -11,9 +11,9 @@
     "total": 6
   },
   "treatment": {
-    "passed": 3,
+    "passed": 6,
     "total": 6
   },
-  "gain": 0.5,
+  "gain": 1,
   "passed": true
 }
