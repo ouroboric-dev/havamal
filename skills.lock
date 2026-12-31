@@ -88,7 +88,11 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "6d4ce978ae89fb48e998d25d052b253cc246eb95dbd2c590ce68a0dc3d6e33af"
+          "sha256": "d63aea8396d1b6a4274f39c75dc9637cfe08a55c261bb8a9ad2b5333af2cade5"
+        },
+        {
+          "path": "eval-result.json",
+          "sha256": "7a66c951c23a7e689ffaba7625c2c326477150aababa213c3ebd8f163cc8cc0a"
         },
         {
           "path": "eval.yaml",

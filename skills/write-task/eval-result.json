@@ -1,0 +1,19 @@
+{
+  "schema": "ygg.skill-eval-result/v1",
+  "skill": "write-task",
+  "skill_sha256": "892ee2d6e7bbd1d1911f3aecf90e8e49e526d9492e451082074a1d0b300ecd73",
+  "model": "claude-haiku-5-5",
+  "date": "2026-12-31",
+  "runs": 3,
+  "min_gain": 0.5,
+  "control": {
+    "passed": 0,
+    "total": 6
+  },
+  "treatment": {
+    "passed": 3,
+    "total": 6
+  },
+  "gain": 0.5,
+  "passed": true
+}

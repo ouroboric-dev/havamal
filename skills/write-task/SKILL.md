@@ -1,6 +1,6 @@
 ---
 name: write-task
-description: Use when creating, splitting, rewriting or reviewing a tracker item, including a bug, a task, a story or an epic. Writes the item in the internal tracker model (title, body, type, labels, parent, depends_on, state/stage) and creates it through scripts/beads.sh only.
+description: Use when writing, drafting, splitting, rewriting or reviewing a tracker item, such as a ticket, an issue, a bug, a task, a story or an epic. Also when only a draft is wanted and nothing is filed.
 ---
 
 # Write a tracker item
@@ -16,6 +16,9 @@ Do not repeat it here.
 
 - Search existing items before creating one.
 - Use `scripts/beads.sh list` and `scripts/beads.sh show`.
+- A plain `scripts/beads.sh list` hides closed items.
+- Search precedents with `scripts/beads.sh list --all ...` first, e.g. `scripts/beads.sh list --all --parent <id>` or with a search term.
+- Read closed precedents with `scripts/beads.sh show <id>` before filing.
 - Reuse an existing item when it covers the request.
 - Change the existing item instead of filing a duplicate.
 - Verify every claim before writing it.
@@ -39,38 +42,48 @@ Do not repeat it here.
 Use these sections, in this order.
 Mark required sections as required.
 Omit a section only when its condition does not apply.
+`bd lint` checks only a subset of this template, by type.
+For a `bug` it checks `Steps to Reproduce` and `Acceptance Criteria`.
+For a `task` or a `feature` it checks `Acceptance Criteria`.
+For an `epic` it checks `Success Criteria` (or `Acceptance Criteria`).
+For a `chore` it checks none.
+A lint pass does not mean the item follows this template.
+The full template still applies.
 
-1. `## Why` (required).
+1. `## Why` (required, for every type).
    State the problem and what changes when the work lands.
 2. `## Steps to Reproduce` (bugs only).
    Give the steps that show the fault, in order.
-3. `## Design`.
+3. `## Design` (every type except `epic` and `chore`).
    State how the work is done.
    Mark the design as open to change.
    Keep design separate from acceptance criteria.
    Upstream Beads' `ISSUE_CREATION.md` makes the same design-versus-acceptance distinction.
-4. `## Wanted / Now`.
+4. `## Wanted / Now` (bugs, tasks and features; omit for `epic` and `chore`).
    State what is wanted now.
    State what holds now.
-5. `## Acceptance Criteria` (required).
+   Omit it for an `epic`: `Success Criteria` covers it.
+5. `## Acceptance Criteria` (required, for every type).
    Use `- [ ]` for each criterion.
    Make each criterion something that can be seen or measured.
    Write the failing test first.
    Keep acceptance stable when the design changes.
 6. `## Success Criteria` (epics only).
    State how a reader can tell the epic is done.
-7. `## Decided`.
+7. `## Decided` (only when a decision was made).
    Name who decided and the date.
-8. `## Not part of this`.
+   Omit it when nothing was decided.
+8. `## Not part of this` (only when work is explicitly excluded).
    List excluded work with item ids.
-9. `## Where`.
+9. `## Where` (only when permanent, commit-pinned locations exist to link).
    Link permanent, commit-pinned locations only.
-10. `## Related`.
+10. `## Related` (only when related items exist).
     Link related items by id.
 
 ## 4. Title rule
 
-- Start the title with a verb.
+- Start the title with a verb that says what the work does, such as Add, Fix, Show, Stop or Remove.
+- Do not copy the heading of a report or a request.
 - Name the thing after the verb.
 - Keep the title at most 45 characters.
 - Count the characters before creating the item.
@@ -100,6 +113,7 @@ Omit a section only when its condition does not apply.
 
 ## 8. Create and check
 
+- When only a draft is wanted, write the title and the body where the request says, and stop there.
 - Create interactively through `scripts/beads.sh` only.
 - Never call the underlying tracker command directly.
 - Pass the body on standard input: `scripts/beads.sh create "TITLE" --body-file - < body.md`.
